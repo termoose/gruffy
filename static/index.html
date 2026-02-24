@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gruffy – Slack Webhooks</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 600px; margin: 60px auto; padding: 0 20px; background: #f9f9f9; color: #222; }
+  h1 { font-size: 1.5rem; margin-bottom: 8px; }
+  p.sub { color: #666; margin-bottom: 24px; }
+  form.add { display: flex; gap: 8px; margin-bottom: 32px; }
+  form.add input { flex: 1; padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; }
+  form.add button { padding: 8px 16px; background: #4A90D9; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 0.95rem; }
+  form.add button:hover { background: #357ab8; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #e0e0e0; border-radius: 6px; padding: 10px 14px; margin-bottom: 8px; word-break: break-all; }
+  li span { flex: 1; font-size: 0.9rem; margin-right: 12px; }
+  li button { padding: 5px 12px; background: #e74c3c; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-size: 0.85rem; white-space: nowrap; }
+  li button:hover { background: #c0392b; }
+  .empty { color: #999; font-style: italic; }
+</style>
+</head>
+<body>
+<h1>☕ Gruffy – Slack Webhooks</h1>
+<p class="sub">When the coffee is ready, all registered webhooks will be notified.</p>
+<form class="add" method="POST" action="/webhooks/add">
+  <input type="url" name="url" placeholder="https://hooks.slack.com/services/..." required>
+  <button type="submit">Add</button>
+</form>
+<ul>
+  {{if .URLs}}
+    {{range .URLs}}
+    <li>
+      <span>{{.}}</span>
+      <form method="POST" action="/webhooks/remove">
+        <input type="hidden" name="url" value="{{.}}">
+        <button type="submit">Remove</button>
+      </form>
+    </li>
+    {{end}}
+  {{else}}
+    <li class="empty">No webhooks registered yet.</li>
+  {{end}}
+</ul>
+</body>
+</html>
