@@ -140,4 +140,3 @@ func handleRemove(w http.ResponseWriter, r *http.Request) {
 	saveWebhooks()
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
-
