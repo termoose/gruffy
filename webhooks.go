@@ -80,7 +80,6 @@ func startWebServer() {
 
 	http.HandleFunc("/", handleIndex)
 	http.HandleFunc("/webhooks/add", handleAdd)
-	http.HandleFunc("/webhooks/remove", handleRemove)
 
 	log.Println("webhooks: web UI on :8080")
 	if err := http.ListenAndServe(":8080", nil); err != nil {
@@ -122,21 +121,3 @@ func handleAdd(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
 
-func handleRemove(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
-	u := r.FormValue("url")
-	store.mu.Lock()
-	filtered := store.URLs[:0]
-	for _, existing := range store.URLs {
-		if existing != u {
-			filtered = append(filtered, existing)
-		}
-	}
-	store.URLs = filtered
-	store.mu.Unlock()
-	saveWebhooks()
-	http.Redirect(w, r, "/", http.StatusSeeOther)
-}

@@ -30,13 +30,7 @@
 <ul>
   {{if .URLs}}
     {{range .URLs}}
-    <li>
-      <span>{{.}}</span>
-      <form method="POST" action="/webhooks/remove">
-        <input type="hidden" name="url" value="{{.}}">
-        <button type="submit">Remove</button>
-      </form>
-    </li>
+    <li><span>{{.}}</span></li>
     {{end}}
   {{else}}
     <li class="empty">No webhooks registered yet.</li>
